@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+        <meta charset="utf-8" />
+        <title>Datos e información en gráficas</title>
+        <style>
+            body {
+                font-family: Helvetica, Arial, sans-serif;
+                text-align: center;
+            }
+
+            div {
+                width: min(95%, 500px);
+                margin: 2vh auto 5vh auto;
+            }
+
+            svg {
+                margin: 1rem;
+            }
+
+            p {
+                margin: 1rem;
+            }
+        </style>
+    </head>
+    <body>
+        <div>
+
+            <!-- GRÁFICA 1: ícono recortado con imagen de fondo -->
+            <svg viewBox="0 0 100 100">
+                <defs>
+                    <!-- clipPath define la silueta que recorta la imagen -->
+                    <clipPath id="recorte">
+                        <!-- Ícono de TikTok (nota musical simplificada) -->
+                        <path d="M57.08,5A22.7,22.7,0,0,0,78.5,27.06V38.9A33.94,33.94,0,0,1,57.08,32V68.3a27,27,0,1,1-27-27,27.36,27.36,0,0,1,4.15.33V53.77a15.5,15.5,0,1,0,10.85,14.53V5Z" />
+                    </clipPath>
+                </defs>
+                <!-- La imagen se muestra recortada con la forma del path -->
+                <image height="100%" width="100%" href="clase 3/foto.png" clip-path="url(#recorte)" />
+            </svg>
+
+            <p>
+                Según la encuesta <strong>5C de Cadem</strong>, TikTok pasó de ser una plataforma de entretenimiento
+                a convertirse en fuente de información para millones de chilenos.
+            </p>
+
+            <!-- GRÁFICA 2: gráfico de dona (donut chart) -->
+            <svg viewBox="0 0 42 42">
+                <!-- Círculo de fondo (gris) -->
+                <circle cx="21" cy="21" r="15.9" fill="#fff" stroke="#ddd" stroke-width="2"></circle>
+
+                <!-- Arco que representa el 43% -->
+                <!-- stroke-dasharray="43 57" significa: 43 partes rellenas, 57 vacías -->
+                <!-- stroke-dashoffset="25" rota el arco para que parta desde arriba -->
+                <circle cx="21" cy="21" r="15.9" fill="transparent" stroke="#CDCF63" stroke-width="2" stroke-dasharray="43 57" stroke-dashoffset="25"></circle>
+
+                <!-- Texto del porcentaje -->
+                <text x="50%" y="29" dominant-baseline="middle" text-anchor="middle" font-size="6" fill="#CDCF63">43%</text>
+
+                <!-- Ícono de TikTok (nota musical) -->
+                <text x="50%" y="20" dominant-baseline="middle" text-anchor="middle" font-size="9">♪</text>
+            </svg>
+
+            <p>
+                Un 43% de los chilenos se informa a través de TikTok al menos tres veces por semana.
+                Si se aproxima a 4 de cada 10, el dato también se puede mostrar así:
+            </p>
+
+            <!-- GRÁFICA 3: gráfico de pictogramas (se dibuja con JavaScript) -->
+            <svg viewBox="0 0 160 16" id="personas"></svg>
+
+            <p>En la presentación anterior se usó un <a href="https://datavizcatalogue.com/ES/metodos/grafico_de_pictogramas.html" target="_blank">gráfico de pictogramas</a>.</p>
+
+        </div>
+
+        <script>
+            // Dibujamos 10 íconos de persona, uno por cada unidad
+            for (var i = 0; i < 10; i++) {
+
+                // Los primeros 4 van en negro TikTok (representan el 43% ≈ 4 de 10)
+                // Los últimos 6 van en gris
+                var color = (i < 4) ? "#CDCF63" : "#ddd";
+
+                // Cada ícono se desplaza hacia la derecha con translate
+                document.querySelector("#personas").innerHTML +=
+                    `<path d="M3 14s-1 0-1-1 1-4 6-4 6 3 6 4-1 1-1 1zm5-6a3 3 0 1 0 0-6 3 3 0 0 0 0 6" fill="${color}" transform="translate(${i * 16} 0)" />`;
+            }
+        </script>
